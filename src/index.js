@@ -1,0 +1,6 @@
+export function onlyDigits(value=""){return String(value).replace(/\D/g,"")}
+export function normalizeBrazilPhone(phone){let d=onlyDigits(phone);if(d.startsWith("55"))return d;if(d.length===10||d.length===11)return "55"+d;throw new Error("Invalid Brazilian phone")}
+export function formatBRL(value){return new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"}).format(Number(value)||0)}
+export function buildOrderMessage({storeName,items=[],customerName}={}){const lines=[];if(storeName)lines.push(`Olá, ${storeName}!`);else lines.push("Olá!");if(customerName)lines.push(`Meu nome é ${customerName}.`);lines.push("Quero fazer um pedido:");let total=0;for(const item of items){const qty=item.quantity??1;const price=Number(item.price)||0;total+=qty*price;lines.push(`- ${qty}x ${item.name} (${formatBRL(price)})`)}if(items.length)lines.push(`Total estimado: ${formatBRL(total)}`);return lines.join("\n")}
+export function buildWhatsAppLink({phone,message}){return `https://wa.me/${normalizeBrazilPhone(phone)}?text=${encodeURIComponent(message||"")}`}
+export function buildCatalogOrderLink({phone,storeName,items,customerName}){return buildWhatsAppLink({phone,message:buildOrderMessage({storeName,items,customerName})})}

@@ -1,0 +1,1 @@
+{"name":"catalogo-whatsapp-utils","version":"0.1.0","description":"Small MIT utilities to build WhatsApp catalog order links for Brazilian small businesses.","type":"module","main":"src/index.js","exports":{".":"./src/index.js"},"scripts":{"test":"node --test"},"license":"MIT","keywords":["whatsapp","catalog","brazil","small-business"]}
